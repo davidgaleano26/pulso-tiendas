@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Mi tienda principal",
+    "niche": "Hogar",
+    "domain": "mi-tienda.myshopify.com",
+    "clientId": "CLIENT_ID_DE_LA_APP_EN_DEV_DASHBOARD",
+    "clientSecret": "CLIENT_SECRET_DE_LA_APP"
+  },
+  {
+    "name": "Tienda con app antigua",
+    "domain": "otra-tienda.myshopify.com",
+    "accessToken": "shpat_xxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+]

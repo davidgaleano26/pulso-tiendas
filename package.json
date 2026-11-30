@@ -1,0 +1,15 @@
+{
+  "name": "pulso-tiendas",
+  "version": "1.0.0",
+  "description": "Panel de control para varias tiendas Shopify con alertas automáticas y resumen diario con IA por WhatsApp",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
