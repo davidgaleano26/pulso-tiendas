@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>David Galeano Proyectos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23252b63'/%3E%3Ctext x='20' y='27' font-family='system-ui' font-size='18' font-weight='700' fill='%23fff' text-anchor='middle'%3EDG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Disposición: una columna de lectura; cada proyecto es un bloque con su prueba (captura, flujo o variables) y sus enlaces. */
+  color-scheme: light;
+  --plane: #f3f4f7;
+  --surface: #ffffff;
+  --wash: #eceef4;
+  --ink: #151821;
+  --ink-2: #5d6373;
+  --line: #e4e6ec;
+  --line-strong: #c3c7d1;
+  --accent: #252b63;
+  --accent-ink: #ffffff;
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --plane: #0d0f14; --surface: #171a21; --wash: #20242e;
+    --ink: #eceef2; --ink-2: #9aa1af; --line: #2a2e38; --line-strong: #474c5a;
+    --accent: #b9c0ff; --accent-ink: #14173a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane: #0d0f14; --surface: #171a21; --wash: #20242e;
+  --ink: #eceef2; --ink-2: #9aa1af; --line: #2a2e38; --line-strong: #474c5a;
+  --accent: #b9c0ff; --accent-ink: #14173a;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--plane); color: var(--ink); font: 16px/1.55 var(--font-body); }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+img { max-width: 100%; display: block; }
+
+.page { max-width: 980px; margin: 0 auto; padding: 40px 20px 56px; display: flex; flex-direction: column; gap: 28px; }
+
+.intro { display: flex; flex-direction: column; gap: 10px; }
+.intro h1 { font: 700 40px/1.05 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+.intro__role { font-size: 18px; color: var(--ink-2); max-width: 62ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.btn {
+  display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 9px;
+  border: 1px solid var(--line-strong); background: var(--surface);
+  font-size: 14.5px; font-weight: 600; text-decoration: none;
+}
+.btn:hover { background: var(--wash); }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: var(--accent); filter: brightness(1.12); }
+
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+.project__head { display: flex; flex-direction: column; gap: 6px; }
+.project__kind { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.project h2 { font: 700 27px/1.15 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.project__lead { font-size: 17px; max-width: 66ch; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
+.cols h3 { font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+.cols p, .cols li { font-size: 15px; max-width: 60ch; }
+.cols ul { display: flex; flex-direction: column; gap: 6px; }
+.cols ul li { padding-left: 16px; position: relative; }
+.cols ul li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.shots figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.shots img { border: 1px solid var(--line); border-radius: 10px; width: 100%; height: auto; }
+.shots figcaption { font-size: 13px; color: var(--ink-2); }
+
+.stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack li { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--wash); border: 1px solid var(--line); }
+
+.flow { display: flex; flex-wrap: wrap; gap: 8px; counter-reset: paso; }
+.flow li {
+  counter-increment: paso; display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-radius: 10px; background: var(--wash); border: 1px solid var(--line); font-size: 14px; font-weight: 600;
+}
+.flow li::before {
+  content: counter(paso); width: 20px; height: 20px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 700;
+}
+.note { font-size: 14px; color: var(--ink-2); max-width: 70ch; }
+
+.more { display: flex; flex-direction: column; gap: 8px; }
+.more h2 { font: 700 20px/1.2 var(--font-display); }
+.more p { color: var(--ink-2); max-width: 70ch; }
+.foot { font-size: 13px; color: var(--ink-2); }
+
+@media (max-width: 720px) {
+  .page { padding: 28px 16px 40px; }
+  .intro h1 { font-size: 32px; }
+  .project { padding: 18px; }
+  .cols, .shots { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="intro">
+    <h1>David Galeano</h1>
+    <p class="intro__role">Desarrollador de software. Construyo plataformas internas, integro APIs y automatizo operaciones con inteligencia artificial. Fundador de DG Software Solutions.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/davidgaleano26">GitHub</a>
+      <a class="btn" href="https://www.dgsoftwaresolution.com">dgsoftwaresolution.com</a>
+    </div>
+  </header>
+
+  <article class="project">
+    <header class="project__head">
+      <p class="project__kind">Plataforma interna · Shopify, WhatsApp e IA</p>
+      <h2>Pulso: control de varias tiendas ecommerce</h2>
+      <p class="project__lead">Un solo panel para operar varias tiendas Shopify. Detecta problemas con reglas automáticas y envía cada mañana un resumen redactado con IA por WhatsApp.</p>
+    </header>
+
+    <div class="links">
+      <a class="btn btn--primary" href="../">Abrir la demo</a>
+      <a class="btn" href="https://github.com/davidgaleano26/pulso-tiendas">Ver el repositorio</a>
+    </div>
+
+    <div class="shots">
+      <figure>
+        <img src="img/pulso-panel.jpg" alt="Panel de Pulso con cifras del periodo, ventas por día de cuatro tiendas y cinco alertas activas" width="1440" height="950">
+        <figcaption>Tablero con cifras, ventas por tienda y alertas.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/pulso-resumen.jpg" alt="Resumen diario de Pulso: texto editable a la izquierda y vista previa del mensaje de WhatsApp a la derecha" width="1440" height="862">
+        <figcaption>Resumen diario, editable antes de enviarlo.</figcaption>
+      </figure>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Qué resuelve</h3>
+        <p>Quien maneja varias tiendas revisa cada administrador por separado y se entera tarde de una caída de ventas, de pedidos represados o de un producto agotado. Pulso junta todo y avisa.</p>
+      </div>
+      <div>
+        <h3>Cómo está hecho</h3>
+        <ul>
+          <li>La IA redacta el resumen, pero no calcula: recibe las cifras ya calculadas, así no puede inventar una venta.</li>
+          <li>Si la IA falla, el resumen sale igual con una redacción por reglas.</li>
+          <li>Los pedidos se llevan a un formato común, de modo que sumar otra fuente es escribir un conector.</li>
+          <li>La lógica de negocio tiene pruebas automáticas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="stack" aria-label="Tecnologías">
+      <li>Node.js sin dependencias</li>
+      <li>Shopify Admin API (GraphQL)</li>
+      <li>WhatsApp Cloud API</li>
+      <li>API de Claude</li>
+      <li>JavaScript y SVG</li>
+    </ul>
+    <p class="note">La demo en línea usa tiendas y cifras ficticias, redacta el resumen por reglas y simula el envío. Con credenciales, el servidor lee Shopify, redacta con Claude y envía por WhatsApp.</p>
+  </article>
+
+  <article class="project">
+    <header class="project__head">
+      <p class="project__kind">Automatización con IA · en producción</p>
+      <h2>Fábrica de Shorts para dos canales de YouTube</h2>
+      <p class="project__lead">Un sistema que produce a diario videos cortos para un canal de Fórmula 1 y otro de GTA VI. Yo solo reviso y apruebo antes de publicar.</p>
+    </header>
+
+    <div class="links">
+      <a class="btn btn--primary" href="https://www.youtube.com/@RadarLeonidaGTA">Canal Radar Leonida</a>
+      <a class="btn btn--primary" href="https://www.youtube.com/@GALO2611YT">Canal Galo</a>
+    </div>
+
+    <ol class="flow" aria-label="Pasos del sistema">
+      <li>Tema nuevo, sin repetir</li>
+      <li>Guion con IA</li>
+      <li>Voz sintética</li>
+      <li>Edición con imágenes de apoyo</li>
+      <li>Título y descripción</li>
+      <li>Aprobación humana</li>
+      <li>Publicación</li>
+    </ol>
+
+    <div class="cols">
+      <div>
+        <h3>Qué resuelve</h3>
+        <p>Publicar varios videos al día a mano no es sostenible: investigar, escribir, grabar la voz, editar y subir. El sistema hace ese recorrido completo y deja a la persona solo la decisión final.</p>
+      </div>
+      <div>
+        <h3>Mi rol</h3>
+        <p>Lo diseñé y lo opero solo: la selección de temas, las instrucciones de cada paso, las voces de cada canal y la producción programada en la nube.</p>
+      </div>
+    </div>
+
+    <ul class="stack" aria-label="Tecnologías">
+      <li>Claude</li>
+      <li>ElevenLabs</li>
+      <li>Tareas programadas en la nube</li>
+      <li>YouTube</li>
+    </ul>
+  </article>
+
+  <article class="project">
+    <header class="project__head">
+      <p class="project__kind">App móvil · sector salud</p>
+      <h2>ABCDmed: apoyo a la decisión de extubación</h2>
+      <p class="project__lead">Aplicación móvil para personal de salud. Recibe variables clínicas y mediciones del diafragma, y calcula con un modelo logístico un porcentaje que apoya la decisión de extubar.</p>
+    </header>
+
+    <div class="links">
+      <a class="btn" href="https://github.com/davidgaleano26/AppRespirador">Ver el repositorio de la app</a>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Qué hace</h3>
+        <ul>
+          <li>Registro por hospital y por paciente.</li>
+          <li>Formulario validado con estado ácido-base, índice de respiración rápida superficial, tos efectiva y mediciones del diafragma.</li>
+          <li>Resultado en porcentaje, con color según el nivel.</li>
+          <li>Cada cálculo se guarda en base de datos a través de una API REST.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Mi rol</h3>
+        <p>La desarrollé en equipo con Hollman Rojas. El repositorio enlazado es la aplicación móvil; la API vive en un repositorio privado.</p>
+      </div>
+    </div>
+
+    <ul class="stack" aria-label="Tecnologías">
+      <li>Ionic 5</li>
+      <li>Angular 12</li>
+      <li>Capacitor 3</li>
+      <li>TypeScript</li>
+      <li>API REST</li>
+    </ul>
+  </article>
+
+  <section class="more">
+    <h2>Más trabajo</h2>
+    <p>En <a href="https://www.dgsoftwaresolution.com">dgsoftwaresolution.com</a> hay prototipos interactivos del sector salud y un cotizador en línea. Con DG Software Solutions he desarrollado software a la medida para clínicas y restaurantes, campus virtuales y sitios web.</p>
+  </section>
+
+  <p class="foot">© 2026 David Galeano</p>
+</main>
+</body>
+</html>
